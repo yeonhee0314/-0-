@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>날씨</title>
+
+    <style>
+        @font-face {
+        font-family: 'OngleipParkDahyeon';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2') format('woff2');
+        font-weight: normal;
+        font-display: swap;
+        }
+        * {
+            font-family: "OngleipParkDahyeon", "Noto Sans";
+            box-sizing: border-box;
+        }
+        html,
+        body {
+            background-color: rgb(211, 252, 255);
+        }
+    </style>
+</head>
+<body>
+    <select name="" id="city">
+        <option value="Seoul">서울</option>
+        <option value="Busan">부산</option>
+        <option value="Daegu">대구</option>
+        <option value="Incheon">인천</option>
+        <option value="Daejeon">대전</option>
+        <option value="Uiseong">의성</option>
+        <option value="Jeju">제주</option>
+        
+    </select>
+    <button onclick="getWeathar()">조회</button>
+    <h2 id="city-name"></h2>
+    <h2 id="time"></h2>
+    <h2 id="temp"></h2>
+    <h2 id="humidity"></h2>
+    
+    <script>
+                const cities = {
+            "Seoul": { lat: 37.5665, lon: 126.9780, name: "서울" },
+            "Busan": { lat: 35.1796, lon: 129.0756, name: "부산" },
+            "Daegu": { lat: 35.8714, lon: 128.6014, name: "대구" },
+            "Incheon": { lat: 37.4563, lon: 126.7052, name: "인천" },
+            "Daejeon": { lat: 36.3504, lon: 127.3845, name: "대전" },
+            "Uiseong": { lat: 36.3032, lon: 128.5854, name: "의성"},
+            "Jeju": {lat: 33.4998066, lon: 126.5313590, name: "제주"}
+        };
+
+        function getWeathar() {
+            const input = document.getElementById("city").value;
+            const city = cities[input];
+
+            const url = `https://api.open-meteo.com/v1/forecast`
+            + `?latitude=${city.lat}&longitude=${city.lon}`
+            + `&current=temperature_2m,relative_humidity_2m`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("city-name").innerText = "♤ " + city.name + " ♤"
+                    document.getElementById("time").innerText = data.current.time
+                    document.getElementById("temp").innerText = data.current.temperature_2m + "도†"
+                    document.getElementById("humidity").innerText = data.current.relative_humidity_2m + "%¢"
+                })
+
+        }
+
+        getWeathar()
+    </script>
+</body>
+</html>
